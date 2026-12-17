@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: 
+      - check
+      - main
+
+jobs:
+  code-quality: 
+    name: Code Quality (Lint and Format)
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: server
+
+    steps:
+      - name: Checkout Repositry
+        uses: actions/checkout@v4
+
+      - name: Install npm
+        uses: clutchd/turbostart-npm@v3.0.1
+
+      - name: Run EsLint
+        run: npm run lint
+
+      - name: Run Prettier
+        run: npm run format:check
+
+      - name: Run TypeScript build
+        run: npm run build
+      
