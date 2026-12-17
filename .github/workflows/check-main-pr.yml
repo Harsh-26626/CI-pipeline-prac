@@ -1,0 +1,26 @@
+name: Restrict PR to main
+
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  validate-source-branch:
+    name: Allow only 'check' branch to raise PR to main
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Verify PR Source branch is check!
+        run: |
+          echo "PR Target Branch (Base): ${{ github.base_ref }}!"
+          echo "PR Source Branch (Head): ${{ github.head_ref }}!"
+
+          if [ "${{ github.head_ref }}" != "check" ]; then
+            echo "❌ ERROR: Pull requests into 'main' are only accepted from the 'check' branch!"
+            echo "Your PR originates from branch '${{ github.head_ref }}'."
+            exit 1
+          fi
+
+          echo "✅ PR source branch verified: '${{ github.head_ref }}' -> 'main'"
+            
