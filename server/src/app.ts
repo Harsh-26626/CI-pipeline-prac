@@ -6,7 +6,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 app.get("/health", (_req: Request, res: Response) => {
-    const harsh = 123;
+    const harsh = 1234;
     return res.json({
         success: "true",
         message: `server running healthily ${harsh}`,
