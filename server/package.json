@@ -13,7 +13,7 @@
     "format:check": "prettier --check .",
     "lint": "eslint",
     "lint:fix": "eslint --fix",
-    "prepare": "cd .. && node server/node_modules/husky/bin.js"
+    "setup:husky": "cd .. && node server/node_modules/husky/bin.js"
   },
   "dependencies": {
     "dotenv": "^18.0.10",
