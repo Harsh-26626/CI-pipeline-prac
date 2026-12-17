@@ -5,6 +5,11 @@ on:
     branches: 
       - check
       - main
+  pull_request:
+    branches:
+      - check
+      - main
+  workflow_dispatch:
 
 jobs:
   code-quality: 
